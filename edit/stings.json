@@ -13,6 +13,10 @@
   {
    "from": "E1",
    "file": "assets/music/bed/misteri.wav"
+  },
+  {
+   "from": "E5",
+   "file": null
   }
  ],
  "theme": [

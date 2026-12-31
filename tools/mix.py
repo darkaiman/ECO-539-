@@ -24,6 +24,7 @@ n = SR // 50; e = np.sqrt((V[:N // n * n].mean(1) ** 2).reshape(-1, n).mean(1));
 g = np.repeat(np.convolve(np.pad(on.astype('f4'), (12, 12), 'edge'), np.ones(25) / 25, 'valid'), n); duck = np.pad(g, (0, N - len(g)), 'edge')[:, None].astype('f4')
 B = S['bed']
 for k, m in enumerate(B):
+    if not m['file']: continue   # that scene has its own sound
     a, b = st[m['from']], st[B[k + 1]['from']] if k + 1 < len(B) else total; x = load(m['file']); x *= db(-31 - level(x)); add(M, fade(np.tile(x, (int((b - a) * SR / len(x)) + 1, 1))[:int((b - a) * SR)], 1, 1), a)
 M *= 1.6 - .95 * duck; T = np.zeros_like(M); hush = np.ones((N, 1), 'f4')
 for m in S['theme']:

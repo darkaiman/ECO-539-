@@ -1,11 +1,12 @@
 [
  {
   "file": "assets/footage/klip_susu.mp4",
-  "in": 28.66,
-  "out": 33.36,
-  "rate": 1.175,
-  "on_screen": 4,
+  "in": 0,
+  "out": 52.767,
+  "rate": 1,
+  "on_screen": 52.767,
   "credit": "ADNOC Oasis, social media video",
-  "scene": "E5"
+  "scene": "E5",
+  "note": "Full length because Aiman asked for it; the 4 s limit does not apply to this clip."
  }
 ]

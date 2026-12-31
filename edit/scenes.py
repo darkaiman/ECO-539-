@@ -10,10 +10,10 @@ def note(s, at, x, y, w, h, small, big, hand, hold=None, rot=-1.5, size=78, hs=5
 def flash(s, at): s.fx('whoosh', at - .1, .6)
 
 def ai(s, key, at, d, z=None, dim=0, **k):
-    """Krea b-roll: objects only, always labelled, never in Part C or over a graph."""
+    """Krea b-roll: objects only, credited on the end card, never in Part C or over a graph."""
     if z: s.z = z
     put(s, key, at, d, audio=False, **k); s.z += 1
-    s.clip(at, d, f'<div style="width:1920px;height:1080px;background:rgba(20,11,7,{dim})"></div><div class="type" style="position:absolute;right:44px;top:36px;font-size:28px;color:{PAPER};text-shadow:0 1px 6px #000">AI-generated visual</div>', 'left:0;top:0;width:1920px;height:1080px', 'ai')
+    s.clip(at, d, f'<div style="width:1920px;height:1080px;background:rgba(20,11,7,{dim})"></div>', 'left:0;top:0;width:1920px;height:1080px', 'ai')
 
 # ================= A: TEASER (hook, under 20 s; never gives the result away) =================
 TZ = (('ai_beans', 1.8), ('t_wrong', 0), ('ai_pour', 1.2), ('t_zus', 0), ('t_bet', 0), ('ai_splash', 1.2), ('t_rm5', 0), ('t_colour', 0), ('t_no', 0), ('ai_three', 3.6))
@@ -166,10 +166,12 @@ a = t(1039.2); s.card(a, 60, 90, 760, 400, '<div class="hand" style="padding:44p
 a = t(1044.1); s.write('Brands can fight.', a, 90, 160, 112, t(1047.4) - a, PAPER); a = t(1045.8); s.write('We decide.', a, 90, 300, 150, t(1047.4) - a, AMBER, 'sk')
 a = t(1047.9); s.write('Setia... atau lompat?', a, 90, 200, 120, t(1051.8) - a, PAPER); a = t(1053.4); s.stamp('LOMPAT!', a, 400, 290, 205, v - a, -8, bg='#F3E9DC'); s.fx('dun', a, .5)
 
-# the group's own pick: 4 s of a coffee-counter ad, credited on screen (clips.json)
-s = scene('E5', 4.0); s.bg(); frame(s, 'klip_susu', 0, 270, 70, 460, 823); s.typed('MEANWHILE, AT THE COUNTER', .1, 860, 90, 46, None, cps=.03)
-s.write('So many choices...', .4, 850, 260, 112, None, cls='sk', dur=.6, sound=False); s.write('"Any milk."', 3.0, 856, 480, 150, None, ORANGE, dur=.35)
-s.typed('Clip: ADNOC Oasis, social media video', .3, 866, 820, 30, None, cps=.005, sound=False)
+# the group's own pick: a coffee-counter comedy, full length as Aiman asked, credited on screen (clips.json). The list counts what the barista asks.
+s = scene('E5', SH['klip_susu']['dur']); s.bg(); frame(s, 'klip_susu', 0, 270, 70, 460, 823); s.typed('MEANWHILE, AT THE COUNTER', .3, 860, 84, 46, None, cps=.03)
+s.write('So many choices...', 1.0, 850, 150, 112, None, cls='sk', dur=.6, sound=False)
+for n, (x, c) in enumerate(((4.7, 'Which flavour?'), (10.9, 'Hot or cold?'), (13.0, 'Medium or large?'), (14.9, 'Dark or medium roast?'), (27.8, 'Which milk?'), (44.9, 'Signature syrup?'), (49.8, 'Coffee art?'))):
+    s.write(f'{n + 1}. {c}', x, 866, 310 + n * 74, 64, None, ORANGE if n == 6 else INK, dur=.35, sound=False)
+s.typed('Clip: ADNOC Oasis, social media video', .8, 866, 862, 30, None, cps=.005, sound=False)
 
 s = scene('E6', by + 4.6); c = 0; s.bg(True); put(s, 'bye', 0, push=False); s.z = 700; k_ = min(SH['ai_end']['dur'], s.dur)
 ai(s, 'ai_end', 0, k_); s.z = 710

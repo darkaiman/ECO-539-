@@ -41,7 +41,6 @@ def partcard(s, no, title, vid=None):
         s.html[-1] = s.html[-1].replace('<img alt="" src="assets/img/paper.jpg" style="position:absolute;inset:0;width:1920px;height:1080px">', '<img alt="" src="assets/img/paper.jpg" style="position:absolute;left:290px;top:300px;width:1340px;height:470px">').replace('<path d="', '<path style="display:none" d="', 1)
         z = s.z; s.z = z - 3; s.footage(SH[vid], 0, 1.5, find, audio=False, push=False); v = re.search(r'id="([-\w]+p)"', s.html[-1])[1]; s.z = z
         s.tw(f'#{v}', '{x:0}', '{x:-2150,duration:.42,ease:"power3.in",immediateRender:false}', 1.05)
-        s.clip(0, 1.05, f'<div class="type" style="font-size:28px;color:{PAPER};text-shadow:0 1px 6px #000">AI-generated visual</div>', 'right:44px;top:36px', 'ai')
     s.js.append(f'tl.to("#{i} .ln",{{strokeDashoffset:0,autoRound:false,duration:.5,ease:"power2.out"}},.1);')
     s.tw(f'#{i} .sheet', '{x:0,rotation:0}', '{x:-2150,rotation:-4,duration:.42,ease:"power3.in",immediateRender:false}', 1.05); s.fx('whoosh', 1.1, .7)
 def roundtag(s, text, hold=None): s.typed(text, .5, 70, 58, 38, hold, cps=.05, plate=True, sound=False)
