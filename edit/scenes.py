@@ -36,7 +36,7 @@ for n, (k, x, a, lab) in enumerate((('b_zus', 70, 61.6, 'ZUS person'), ('b_kenan
     s.write(lab, t(a) + .3, x, 505, 54, d - .35, PAPER, w=242, align='center', sound=False)
 s.highlight('taste?', t(57.7), 180, 210, 120, t(60.6) - t(57.7), 'hand', sound=True)
 s.highlight('the logo?', t(75.6), 110, 200, 104, t(77.8) - t(75.6), 'hand', sound=True)
-a = t(81.0); s.card(a, 80, 130, 640, 250, '<div class="type" style="padding:34px 40px 0;font-size:32px">NEW NOTIFICATION</div><div class="sk" style="padding:8px 40px 0;font-size:62px">All drinks</div><div class="sk" style="position:absolute;right:38px;bottom:26px;font-size:104px;color:#D9622B">RM3.99</div>', t(95.0) - a, -2, True, 'drop'); s.fx('pop', a, .8)
+a = t(81.0); s.card(a, 80, 130, 640, 250, '<div class="type" style="padding:34px 40px 0;font-size:32px">NEW NOTIFICATION</div><div class="sk" style="padding:8px 40px 0;font-size:62px">All drinks</div><div class="sk" style="position:absolute;right:38px;bottom:14px;font-size:96px;color:#D9622B">RM3.99</div>', t(95.0) - a, -2, True, 'drop'); s.fx('pop', a, .8)
 s.write('1 message. 3 phones.', t(86.2), 100, 420, 76, t(95) - t(86.2), PAPER)
 a = t(103.7); s.card(a, 70, 110, 700, 440, '<div class="sk" style="padding:60px 40px 0;font-size:60px;white-space:nowrap">Price is what you pay.</div><div class="sk" style="padding:24px 40px 0;font-size:60px;white-space:nowrap">Value is what you get.</div><div class="type" style="position:absolute;left:44px;bottom:30px;font-size:29px">Warren Buffett, quoting Ben Graham</div>', t(111.3) - a, -1, True, 'left')
 a = t(112.75); s.z = 700; hold = t(115.4) - a
@@ -66,7 +66,7 @@ for k, ((b, v), at) in enumerate(zip(P.items(), (140.3, 142.4, 145.0))):
 a = t(147.2); s.highlight('RM2.80 gap', a, 1262, 590, 80, e1 - a, w=560, sound=True)
 a = t(150.4); s.write('x 5 cups a week', a, 1266, 696, 66, e1 - a, sound=False); a = t(152.0); s.write('= RM14', a, 1266, 768, 100, e1 - a, ORANGE, 'sk')
 e2 = t(168.5); exhibit('B', e1, e2, 'January 2025'); a = t(163.4)
-s.write('Luckin opens in Malaysia', t(159.8), 1262, 290, 60, e2 - t(159.8), sound=False); s.draw(t(160.6), 1420, 400, 260, 260, s.cup(130, 235, 1.45), e2 - t(160.6), .1, .4); s.stamp(['FIRST CUP', 'RM2.99'], t(165.2), 1550, 790, 128, e2 - t(165.2), -6)
+s.write('Luckin opens in Malaysia', t(159.8), 1262, 290, 60, e2 - t(159.8), sound=False); s.draw(t(160.6), 1420, 400, 260, 260, s.cup(130, 235, 1.45), e2 - t(160.6), .1, .4); s.stamp(['FIRST CUP', 'RM2.99'], t(165.2), 1550, 745, 96, e2 - t(165.2), -6)
 e3 = t(180.8); exhibit('C', e2, e3, '30-31 October 2025'); a = t(175.0)
 s.write('Luckin: every drink', t(173.6), 1262, 290, 64, e3 - t(173.6), sound=False); s.stamp('RM3.99', a, 1550, 510, 190, e3 - a, -5); s.write('Klang Valley outlets,\nexcept one', t(177.3), 1262, 690, 62, e3 - t(177.3), sound=False)
 e4 = t(188.3); exhibit('D', e3, e4, 'Kenangan'); a = t(182.8); s.draw(a, 1290, 300, 520, 280, s.cup(110, 250, 1.4) + s.cup(400, 250, 1.4, ORANGE) + [(wob(s.rnd, (225, 160), (285, 160), 2), INK, 7), (wob(s.rnd, (255, 130), (255, 190), 2), INK, 7)], e4 - a, .08, .3)
@@ -152,7 +152,7 @@ for k, ((g, lab, _), (x, y)) in enumerate(zip(G, pos)):
 runs = [[(612, 250), (688, 262)], [(1222, 262), (1298, 250)], [(1560, 508), (1540, 524), (330, 524), (322, 534)], [(562, 740), (618, 748)]]
 for k, pts_ in enumerate(runs):   # string only through the gaps, never over a drawing
     s.draw(ats[k + 1] + .4, 0, 0, 1920, 1080, [(''.join(wob(s.rnd, pts_[j], pts_[j + 1], 1) for j in range(len(pts_) - 1)), ORANGE, 6), (''.join(rough_circle(s.rnd, *q, 8) for q in (pts_[0], pts_[-1])), ORANGE, 6)], sound=False, dur=.4)
-s.stamp(['A VISIT,', 'NOT LOYALTY'], t(1023.6), 1722, 700, 78, None, -5, bg='#F3E9DC')
+s.stamp(['A VISIT,', 'NOT LOYALTY'], t(1023.6), 1722, 690, 60, None, -5, bg='#F3E9DC')
 
 t = lambda x: T('tips', x)
 s = scene('E3', dur('tips')); s.bg(); frame(s, 'tips', 0, 270, 70, 460, 823); s.typed('BEFORE YOU BUY', .1, 860, 90, 46, None, cps=.05)
