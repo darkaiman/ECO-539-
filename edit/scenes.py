@@ -42,7 +42,7 @@ for k, (b, v) in enumerate(P.items()):
     a = c + .9 + k * 1.7
     s.write(b, a, 1196, 238 + k * 125, 70, h1 - (a - c), sound=False); s.write(rm(v), a + .2, 1510, 236 + k * 125, 80, h1 - (a - c) - .2, cls='sk', sound=False)
     s.draw(a + .4, 1204, 330 + k * 125, 610, 12, [(wob(s.rnd, (0, 6), (600, 4), 3), INK, 2.5)], h1 - (a - c) - .4, sound=False)
-s.highlight('About RM3 gap', c + 6.6, 1290, 640, 74, h1 - 6.6, sound=True)
+s.highlight('About RM3 gap', c + 6.6, 1200, 640, 74, h1 - 6.6, w=600, sound=True)
 c2 = cue('B1', 'promos', 16); h2 = s.dur - c2 - 1
 s.draw(c2, 1200, 120, 40, 730, [(wob(s.rnd, (20, 0), (18, 720), 6), INK, 5)], h2, dur=1.2)
 for k, (a, b, d_) in enumerate((('Jan 2025', 'Luckin RM2.99', 'first cup'), ('Oct 2025', 'Luckin RM3.99', 'for two days'), ('Kenangan', 'RM2', 'second cup'))):
