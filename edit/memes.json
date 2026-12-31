@@ -1,4 +1,109 @@
 {
-  "_cara": "Isi lepas tengok footage. type: freeze (beku + zoom), question (tanda soal), sweat (peluh), circle (bulatan bukti), caption (teks sahaja). x,y = kedudukan muka/benda. Contoh: {\"scene\":\"C1\",\"at\":27,\"type\":\"freeze\",\"x\":800,\"y\":400,\"text\":\"One sip, he said\"}",
-  "memes": []
+ "_cara": "clip = klip dari edit/cut.json, src = saat dalam rakaman asal. type: freeze (beku + zoom), question, sweat, circle, caption. x,y = kedudukan muka.",
+ "memes": [
+  {
+   "scene": "A1",
+   "clip": "teaser",
+   "src": 297.75,
+   "type": "caption",
+   "text": "Famous last words",
+   "text_y": 150,
+   "hold": 0.95,
+   "sfx": "dun"
+  },
+  {
+   "scene": "C1",
+   "clip": "C1d",
+   "src": 268.6,
+   "type": "question",
+   "x": 1180,
+   "y": 150,
+   "hold": 2.2
+  },
+  {
+   "scene": "C1",
+   "clip": "C1f",
+   "src": 278.0,
+   "type": "caption",
+   "text": "Loading taste buds... 12%",
+   "hold": 2.8,
+   "text_y": 820
+  },
+  {
+   "scene": "C1",
+   "clip": "C1g",
+   "src": 298.6,
+   "type": "freeze",
+   "x": 1610,
+   "y": 640,
+   "zoom": 1.9,
+   "text": "Bet: one whole semester",
+   "hold": 1.5,
+   "text_y": 150
+  },
+  {
+   "scene": "C1",
+   "clip": "C1g",
+   "src": 304.2,
+   "type": "freeze",
+   "x": 1560,
+   "y": 700,
+   "zoom": 1.9,
+   "text": "Confidence has left the chat",
+   "hold": 1.9,
+   "sfx": "dun",
+   "text_y": 150
+  },
+  {
+   "scene": "C1",
+   "clip": "C1g",
+   "src": 326.3,
+   "type": "sweat",
+   "x": 1720,
+   "y": 560,
+   "hold": 3.6
+  },
+  {
+   "scene": "C3",
+   "clip": "C3",
+   "src": 350.9,
+   "type": "freeze",
+   "x": 1060,
+   "y": 400,
+   "zoom": 1.6,
+   "text": "Loyal. For now.",
+   "hold": 1.5,
+   "text_y": 850
+  },
+  {
+   "scene": "C4",
+   "clip": "C4",
+   "src": 397.2,
+   "type": "question",
+   "x": 1200,
+   "y": 170,
+   "hold": 2.6
+  },
+  {
+   "scene": "C4",
+   "clip": "C4",
+   "src": 406.0,
+   "type": "caption",
+   "text": "Not happiness. Palpitations.",
+   "hold": 1.4,
+   "text_y": 810
+  },
+  {
+   "scene": "C5",
+   "clip": "C5",
+   "src": 408.2,
+   "type": "freeze",
+   "x": 770,
+   "y": 560,
+   "zoom": 1.7,
+   "text": "No. No. No.",
+   "hold": 1.3,
+   "text_y": 150
+  }
+ ]
 }

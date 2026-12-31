@@ -1,24 +1,40 @@
 #!/usr/bin/env python3
 """Fit the drawing recording to the explanation, using edit/draw_sync.json.
-Each step: "say" = second in the scene when the line must be FINISHED, "draw" = second in the recording when it is finished.
-Between steps the recording is sped up or slowed; faster than needed, it draws at maxslow then waits on the finished line."""
-import json, subprocess, os
+Each step: "from"/"to" = seconds in the recording to play, "say" = second in the recording of the SPEECH when that line must be finished
+(mapped through edit/cutmap.json, so it follows the cut), "crop" = part of the screen to show, never through a label.
+Faster than needed, it draws at a natural pace, then waits on the finished line."""
+import json, subprocess, os, sys
+from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-J = json.load(open('edit/draw_sync.json')); SH = json.load(open('edit/shots.json')); os.makedirs('assets/drawings/synced', exist_ok=True)
-for sid, c in J.items():
-    if sid[0] == '_': continue
-    src = next((p for p in (f'assets/drawings/proxy/{c["file"]}.mp4', f'assets/drawings/{c["file"]}.mp4') if os.path.exists(p)), None)
-    if not src: print(f'{sid}: {c["file"]} not here yet'); continue
-    D = SH[sid]['dur']; t, d = 0, c.get('from', 0); seg = []
-    for p in c['steps']:
-        T, L = p['say'] - t, p['draw'] - d
-        assert T > 0 and L > 0, f'{sid}: steps must go forward ({p})'
-        play = min(T, L / c.get('maxslow', .6)); seg.append((d, p['draw'], play, T)); t, d = p['say'], p['draw']
-    if D > t: seg.append((d - .05, d, .05, D - t))
-    fc = ''
-    for i, (a, b, play, T) in enumerate(seg):
-        fc += f'[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)*{play/(b-a):.6f},fps=30,tpad=stop_mode=clone:stop_duration={T+1:.3f},trim=0:{T:.4f},setpts=PTS-STARTPTS[s{i}];'
-    fc += ''.join(f'[s{i}]' for i in range(len(seg))) + f'concat=n={len(seg)}:v=1[v]'
-    out = f'assets/drawings/synced/{sid}.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex', fc, '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '16', '-g', '30', '-pix_fmt', 'yuv420p', out], check=True)
-    print(f'{sid}: ' + ', '.join(f'{(b-a)/p:.1f}x' + (f' +{T-p:.1f}s hold' if T - p > .1 else '') for a, b, p, T in seg))
+J = json.load(open('edit/draw_sync.json')); M = json.load(open('edit/cutmap.json')); SRC = J['_src']; os.makedirs('assets/drawings/synced', exist_ok=True); W, H = 1218, 806
+def at(clip, s):
+    for a, b, t, r in M[clip]['map']:
+        if s < a: return t
+        if s <= b: return t + (s - a) / r
+    return M[clip]['dur']
+def keep(a, b):
+    """The step without the moments when the app's colour window is open (_skip, found by tools/find_popups.py)."""
+    out = []
+    for x, y in J['_skip']:
+        if y + .1 <= a or x - .1 >= b: continue
+        if x - .1 > a: out.append((a, x - .1))
+        a = y + .1
+    return out + [(a, b)] if b > a else out
+def one(sid):
+    c = J[sid]; T = M[sid]['dur']; crop = c['crop']; t = 0; seg = []
+    for k, p in enumerate(c['steps']):
+        crop = p.get('crop', crop); end = at(sid, p['say']); L = sum(b - a for a, b in keep(p['from'], p['to']))
+        n = max(3, round(end * 30) - round(t * 30)); play = min(n / 30, L / c.get('maxslow', .7)); seg.append((p['from'], p['to'], play, n, crop, p.get('line', ''))); t += n / 30
+    rest = round(T * 30) - round(t * 30)
+    if rest > 0: a, b, pl, n, cr, l = seg[-1]; seg[-1] = (a, b, pl, n + rest, cr, l)
+    inp = []; fc = ''
+    for i, (a, b, play, n, (x, y, w, h), l) in enumerate(seg):
+        inp += ['-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', SRC]
+        ks = keep(a, b); L = sum(q - p for p, q in ks); sel = '+'.join(f'between(t,{p-a:.3f},{q-a:.3f})' for p, q in ks)
+        fc += f"[{i}:v]setpts=PTS-STARTPTS,select='{sel}',setpts=N/30/TB*{play/L:.6f},fps=30," + f'crop={w}:{h}:{x}:{y},scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=decrease,pad={W}:{H}:-1:-1:white,setsar=1,tpad=stop_mode=clone:stop_duration={n/30+1:.2f},trim=end_frame={n},setpts=PTS-STARTPTS[s{i}];'
+    fc += ''.join(f'[s{i}]' for i in range(len(seg))) + f'concat=n={len(seg)}:v=1,format=yuv420p[v]'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', fc, '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-g', '30', f'assets/drawings/synced/{sid}.mp4'], check=True)
+    x, y, w, h = c['still']['crop']; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(c['still']['at']), '-i', SRC, '-frames:v', '1', '-vf', f'crop={w}:{h}:{x}:{y}', f'assets/drawings/{c["still"]["name"]}.png'], check=True)
+    print(f'{sid}: ' + ', '.join(f'{sum(z-y for y,z in keep(a,b))/p:.1f}x' + (f'+{n/30-p:.0f}s' if n / 30 - p > .5 else '') for a, b, p, n, _, _ in seg))
+ids = [k for k in J if k[0] != '_' and (not sys.argv[1:] or k in sys.argv[1:])]
+with ThreadPoolExecutor(2) as ex: list(ex.map(one, ids))

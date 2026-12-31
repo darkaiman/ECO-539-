@@ -15,10 +15,9 @@ Cabin Sketch titles, Caveat handwriting, Special Elite typewriter, Bebas Neue st
 - Speech first, music about -22 dB. Preview with timestamps before the full render.
 
 ## Build
-`index.html` and `compositions/` are generated: edit `edit/*` and `tools/*`, then `python3 tools/build.py` (`--part C` for one part).
-1. Raw clips into assets/footage (names in edit/shots.json), drawing recordings and PNGs into assets/drawings.
-2. `python3 tools/ingest.py` makes proxies and levels speech.
-3. `python3 tools/transcribe.py` (openai-whisper in a venv; hyperframes transcribe is blocked here) writes assets/transcripts/<name>.json as [{"text","start","end"}] in source seconds. Fix names and terms by hand. Captions follow the cut by themselves.
-4. edit/shots.json: in, dur, rate (speech 1.0-1.15, montage up to 2). edit/cues.json: {"B1":{"prices":5.4}} moves a graphic; key names are in edit/scenes.py.
-5. edit/draw_sync.json, then `python3 tools/sync_drawing.py`: drawing lines finish when they are said.
-6. edit/memes.json. 7. Build, `hyperframes check`, snapshot, preview, render (about 2.4x real time here, so render by part).
+`index.html` and `compositions/` are generated: edit `edit/*` and `tools/*`, then `python3 tools/build.py` (`--part C` for one part). All cue times are seconds in the one original recording, so they follow the cut.
+1. The recording (H.264 1080p30) goes to assets/footage/_utama.mp4. It is not in this public repo: faces.
+2. `edit/cut.json` = which seconds to keep, crop, rate; `edit/words.json` = hand-corrected words. `python3 tools/cut.py` writes the clips, captions and edit/cutmap.json.
+3. `edit/draw_sync.json` = which second of the drawing plays and when it is said. `python3 tools/sync_drawing.py` skips the app's colour windows (`tools/find_popups.py` finds them; run it on assets/drawings/synced/*.mp4, it must say clean).
+4. `python3 tools/make_music.py` (original music). `edit/scenes.py` = the scenes, `edit/memes.json` = the memes.
+5. Build, `hyperframes check`, snapshot, then render in parts with `--start/--end` on frame boundaries and join. About 2.4x real time here.

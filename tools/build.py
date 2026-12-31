@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from kit import *
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 ap = argparse.ArgumentParser(); ap.add_argument('--part'); A = ap.parse_args()
-D = json.load(open('data.json')); SH = json.load(open('edit/shots.json')); CLIPS = json.load(open('clips.json'))
+D = json.load(open('data.json')); CM = json.load(open('edit/cutmap.json')); SH = {n: {'src': n, 'in': 0, 'dur': m['dur'], **json.load(open('edit/shots.json')).get(n, {})} for n, m in CM.items()}; CLIPS = json.load(open('clips.json'))
 MEM = D['members']; rm = lambda v: f'RM{v:.2f}'
 
 def find(name, folder='assets/footage'):
@@ -21,8 +21,14 @@ def scene(sid, dur):
     s = Scene(sid, dur, t0); scenes.append(s); t0 = round(t0 + dur, 3); return s
 def put(s, key, at=0, dur=None, rect=(0, 0, 1920, 1080), who='', lines='', **k):
     sh = SH[key]; dur = dur or sh['dur']; s.footage(sh, at, dur, find, rect, who, lines, **k)
-    if k.get('audio', True): shotmap.append(dict(src=sh['src'], **{'in': sh.get('in', 0)}, start=s.start + at, dur=dur, rate=sh.get('rate', 1)))
+    shotmap.append(dict(audio=k.get('audio', True), src=sh['src'], **{'in': sh.get('in', 0)}, start=s.start + at, dur=dur, rate=sh.get('rate', 1)))
     return at + dur
+def T(clip, src):
+    """Second in the original recording -> second in the cut clip."""
+    for a, b, t, r in CM[clip]['map']:
+        if src < a: return round(t, 3)
+        if src <= b: return round(t + (src - a) / r, 3)
+    return CM[clip]['dur']
 def dur(*keys): return round(sum(SH[k]['dur'] for k in keys), 3)
 def partcard(s, no, title):
     """Case-file sheet covers the frame, then is pulled away. Adds no time; speech keeps playing."""
@@ -58,6 +64,7 @@ exec(open('edit/scenes.py').read())
 import subprocess
 for n, m in enumerate(json.load(open('edit/memes.json'))['memes']):
     s = next(q for q in scenes if q.id == m['scene']); still = None
+    g = next(q for q in shotmap if q['src'] == m['clip']); m = dict(m, at=round(g['start'] - s.start + T(m['clip'], m['src']), 3))
     if m['type'] == 'freeze':
         g = [q for q in shotmap if q['start'] <= s.start + m['at'] < q['start'] + q['dur']]; f = g and find(g[-1]['src'])
         if not f: print(f'meme {n} skipped: no footage yet'); continue
@@ -79,7 +86,7 @@ TERMS = r'budget lines?|indifference curves?|MRS|substitution effect|income effe
 groups = []
 for m in shotmap:
     f = f'assets/transcripts/{m["src"]}.json'
-    if not os.path.exists(f): continue
+    if not os.path.exists(f) or not m.get('audio', True): continue
     ws = json.load(open(f)); ws = ws.get('words', ws) if isinstance(ws, dict) else ws
     ws = [w for w in ws if m['in'] <= (w['start'] + w['end']) / 2 < m['in'] + m['dur'] * m['rate']]; cur = []
     def flush():
