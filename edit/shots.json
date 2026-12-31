@@ -54,5 +54,20 @@
   "src": "meme_penguin",
   "in": 0,
   "dur": 2.6
+ },
+ "meme_dog": {
+  "src": "meme_dog",
+  "in": 0,
+  "dur": 3.4
+ },
+ "meme_cats": {
+  "src": "meme_cats",
+  "in": 0,
+  "dur": 2.5
+ },
+ "meme_penguin2": {
+  "src": "meme_penguin2",
+  "in": 0,
+  "dur": 2.4
  }
 }

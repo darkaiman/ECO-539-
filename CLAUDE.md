@@ -8,10 +8,11 @@ Cabin Sketch titles, Caveat handwriting, Special Elite typewriter, Bebas Neue st
 
 ## Rules
 - Numbers come only from data.json. Null is never shown. Never say how many switched to Luckin, only "some of us, not all of us".
-- Never redraw, restyle, cover or crop the drawings. Never put them in an AI model.
+- Never redraw, restyle, cover or crop the drawings. Never put them in an AI model. One exception Aiman asked for: Graph 1's Y numbers (12, 8, 5, 3, 2, zero at the origin) and points A to E, made by `tools/fix_g1.py` (run once after every `sync_drawing.py D1`).
 - Part C is real footage only. No brand logos or brand colours, no stock people, no emojis. Clips from clips.json: max 4 s, credited (except the comedy clip before the end card: full length, Aiman's choice).
 - AI (Krea) is for touch-ups: sharpening or upscaling, background b-roll without people, sound, music. Never generated reactions, results or faces. Say the cost before spending. Ask before uploading clips with faces.
-- Memes are kind: a freeze on a real moment, doodles, one line. About one per round, never over a graph or theory. Three short clips from Aiman's meme compilation (Messi, penguin, cat; type `klip` in edit/memes.json) sit in a small taped photo that never hides a face.
+- Memes are kind: a freeze on a real moment, doodles, one line. About one per round, never over a graph or theory. Six short clips from Aiman's meme compilation (Messi, penguin, cat; in the conclusion a dancing dog, crying cats and the penguin again; type `klip` in edit/memes.json) sit in a small taped photo that never hides a face.
+- The intro (A2) is a detective mystery: cartoon Sherlock hat on Aiman, dark foggy room, louder mystery bed, until he says his name (`tools/detective/`).
 - Speech first, music soft but audible under it (Aiman: about 11 dB below the voice). Preview with timestamps before the full render.
 
 ## Build

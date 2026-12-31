@@ -25,7 +25,7 @@ g = np.repeat(np.convolve(np.pad(on.astype('f4'), (12, 12), 'edge'), np.ones(25)
 B = S['bed']
 for k, m in enumerate(B):
     if not m['file']: continue   # that scene has its own sound
-    a, b = st[m['from']], st[B[k + 1]['from']] if k + 1 < len(B) else total; x = load(m['file']); x *= db(-27.5 - level(x)); add(M, fade(np.tile(x, (int((b - a) * SR / len(x)) + 1, 1))[:int((b - a) * SR)], 1, 1), a)
+    a, b = st[m['from']], st[B[k + 1]['from']] if k + 1 < len(B) else total; x = load(m['file'], m.get('at', 0), m.get('dur')); x *= db(-27.5 + m.get('gain', 0) - level(x)); add(M, fade(np.tile(x, (int((b - a) * SR / len(x)) + 1, 1))[:int((b - a) * SR)], 1, 1), a)
 M *= 1.35 - .6 * duck; T = np.zeros_like(M); hush = np.ones((N, 1), 'f4')
 for m in S['theme']:
     t = st[m['scene']] + sum(CM[k]['dur'] for k in m.get('after', [])) + m['plus']; assert m['scene'] in ('A1', 'E6') or m['dur'] <= 4

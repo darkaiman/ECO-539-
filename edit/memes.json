@@ -26,7 +26,12 @@
    "src": 277.0,
    "type": "klip",
    "klip": "meme_messi",
-   "rect": [150, 190, 560, 381],
+   "rect": [
+    150,
+    190,
+    560,
+    381
+   ],
    "text": "Loading taste buds... 12%",
    "hold": 2.0,
    "text_y": 820
@@ -83,7 +88,12 @@
    "src": 354.3,
    "type": "klip",
    "klip": "meme_penguin",
-   "rect": [1400, 350, 440, 238],
+   "rect": [
+    1400,
+    350,
+    440,
+    238
+   ],
    "text": "Leaving for RM5",
    "hold": 2.4,
    "text_y": 850
@@ -132,6 +142,48 @@
    "text": "No. No. No.",
    "hold": 1.3,
    "text_y": 150
+  },
+  {
+   "scene": "E1",
+   "clip": "E1",
+   "src": 975.6,
+   "type": "klip",
+   "klip": "meme_dog",
+   "rect": [
+    110,
+    50,
+    224,
+    340
+   ],
+   "hold": 3.3
+  },
+  {
+   "scene": "E1",
+   "clip": "E1",
+   "src": 998.2,
+   "type": "klip",
+   "klip": "meme_cats",
+   "rect": [
+    110,
+    60,
+    540,
+    305
+   ],
+   "hold": 2.4
+  },
+  {
+   "scene": "E4",
+   "clip": "E3",
+   "src": 1052.0,
+   "type": "klip",
+   "klip": "meme_penguin2",
+   "rect": [
+    110,
+    500,
+    480,
+    259
+   ],
+   "hold": 2.1
   }
  ]
 }

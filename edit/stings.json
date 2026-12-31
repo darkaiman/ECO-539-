@@ -4,6 +4,11 @@
  "bed": [
   {
    "from": "A2",
+   "file": "assets/music/bed/misteri.wav",
+   "gain": 3
+  },
+  {
+   "from": "B1",
    "file": "assets/music/bed/misteri.wav"
   },
   {
@@ -16,6 +21,13 @@
   },
   {
    "from": "E5",
+   "file": "assets/music/tema.wav",
+   "at": 3.35,
+   "dur": 24.0,
+   "gain": -1
+  },
+  {
+   "from": "E6",
    "file": null
   }
  ],
