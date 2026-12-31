@@ -29,6 +29,6 @@ M *= 1.6 - .95 * duck; T = np.zeros_like(M); hush = np.ones((N, 1), 'f4')
 for m in S['theme']:
     t = st[m['scene']] + sum(CM[k]['dur'] for k in m.get('after', [])) + m['plus']; assert m['scene'] in ('A1', 'E6') or m['dur'] <= 4
     x = load(S['file'], m['from'], m['dur']); add(T, fade(x * db(-20 - level(x) + m['gain']), .03, .6), t); hush[int(t * SR):int((t + m['dur']) * SR)] = 0
-T *= 1 - .72 * duck; w = SR // 5; c = np.cumsum(np.pad(hush[:, 0], (w // 2 + 1, w // 2), 'edge'), dtype='f8'); M *= ((c[w:] - c[:-w]) / w)[:N, None].astype('f4')
+T *= 1 - .87 * duck; w = SR // 5; c = np.cumsum(np.pad(hush[:, 0], (w // 2 + 1, w // 2), 'edge'), dtype='f8'); M *= ((c[w:] - c[:-w]) / w)[:N, None].astype('f4')
 x = V + M + T + F; raw = sys.argv[1] + '.f32'; x.tofile(raw)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', raw, '-af', 'acompressor=threshold=-20dB:ratio=2:attack=8:release=160:makeup=4dB,alimiter=limit=0.84:level=0', '-c:a', 'pcm_s16le', sys.argv[1]], check=True); os.remove(raw)
