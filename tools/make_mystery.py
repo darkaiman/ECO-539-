@@ -17,12 +17,12 @@ for bar in range(BARS):
     t0 = bar*4*b; k = bar % 8
     for q, m in enumerate(WALK[k]): add(bass(m, .92*b), t0+q*b+R.uniform(0,.008), 0, .55)
     if R.random() < .4: add(bass(WALK[k][3]+1, .25*b), t0+3.67*b, 0, .3)
-    for q in (1, 3): add(nz(.09, 55, 1400, 5200), t0+q*b, .12, .16)          # finger snap
+    for q in (1, 3): add(nz(.09, 55, 1400, 5200), t0+q*b, .12, .22)          # finger snap
     for q in (0, 1, 1.67, 2, 3, 3.67): add(nz(.12, 34, 6500, 15000), t0+q*b, -.3, .035)
     if bar % 2 == 0:
-        for j, m in enumerate(CH[k]): add(vibes(m, 2.6), t0+(.67*b)+j*.018, (j-1.5)*.22, .075)
+        for j, m in enumerate(CH[k]): add(vibes(m, 2.6), t0+(.67*b)+j*.018, (j-1.5)*.22, .13)
     if bar % 4 == 3 and bar % 16 != 15:
-        for q, m in LICK[(bar//4) % 4]: add(vibes(m, 1.5), t0+q*b, .35, .12)
+        for q, m in LICK[(bar//4) % 4]: add(vibes(m, 1.5), t0+q*b, .35, .2)
 x = L[:N].copy(); x[:len(L)-N] += L[N:]
 e = np.zeros_like(x)
 for d, g in ((.031,.2),(.047,.17),(.073,.14),(.109,.1),(.163,.07)): e += np.roll(x[:, ::-1], int(d*SR), axis=0) * g   # small room

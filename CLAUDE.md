@@ -12,7 +12,7 @@ Cabin Sketch titles, Caveat handwriting, Special Elite typewriter, Bebas Neue st
 - Part C is real footage only. No brand logos or brand colours, no stock people, no emojis. Clips from clips.json: max 4 s, credited (except the comedy clip before the end card: full length, Aiman's choice).
 - AI (Krea) is for touch-ups: sharpening or upscaling, background b-roll without people, sound, music. Never generated reactions, results or faces. Say the cost before spending. Ask before uploading clips with faces.
 - Memes are kind: a freeze on a real moment, doodles, one line. About one per round, never over a graph or theory.
-- Speech first, music about -22 dB. Preview with timestamps before the full render.
+- Speech first, music soft but audible under it (Aiman: about 11 dB below the voice). Preview with timestamps before the full render.
 
 ## Build
 `index.html` and `compositions/` are generated: edit `edit/*` and `tools/*`, then `python3 tools/build.py` (`--part C` for one part). All cue times are seconds in the one original recording, so they follow the cut.
@@ -20,5 +20,5 @@ Cabin Sketch titles, Caveat handwriting, Special Elite typewriter, Bebas Neue st
 2. `edit/cut.json` = which seconds to keep, crop, rate; `edit/words.json` = hand-corrected words. `python3 tools/cut.py` writes the clips, captions and edit/cutmap.json.
 3. `edit/draw_sync.json` = which second of the drawing plays and when it is said. `python3 tools/sync_drawing.py` skips the app's colour windows (`tools/find_popups.py` finds them; run it on assets/drawings/synced/*.mp4, it must say clean).
 4. `python3 tools/make_music.py` (original music). `edit/scenes.py` = the scenes, `edit/memes.json` = the memes.
-5. Build, `hyperframes check`, snapshot, then render in parts with `--start/--end` on frame boundaries. `python3 tools/mix.py SOUND.wav` makes the whole soundtrack from the build (all voices levelled, music ducks under speech; music plan in `edit/stings.json`: the Pink Panther theme the group chose leads the teaser and the end card, original mystery and lo-fi beds elsewhere). `tools/join.py OUT.mp4 SOUND.wav PARTS...` joins them. A render uses about half the machine, so run two at once.
+5. Build, `hyperframes check`, snapshot, then render in parts with `--start/--end` on frame boundaries. `python3 tools/mix.py SOUND.wav` makes the whole soundtrack from the build (all voices levelled, music ducks under speech; music plan in `edit/stings.json`: the Pink Panther theme the group chose leads the teaser and the end card, original mystery bed elsewhere (`tools/make_mystery.py`), serious piano for the graphs (`tools/make_presentation.py`); beds sit about 11 dB under speech so they stay audible on a phone). `tools/join.py OUT.mp4 SOUND.wav PARTS...` joins them. A render uses about half the machine, so run two at once.
 6. Teaser (A1, under 20 s) never gives the result away. AI coffee shots are `assets/footage/ai_*.mp4` (Krea, MiniMax H3 Max Turbo, 1080p, 222 units per 5 s): use the `ai()` helper. Aiman does not want an "AI-generated visual" label on screen; Krea is credited on the end card. The comedy clip sits just before the end card.
