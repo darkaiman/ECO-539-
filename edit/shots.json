@@ -39,5 +39,20 @@
   "src": "ai_end",
   "in": 0,
   "dur": 9
+ },
+ "meme_messi": {
+  "src": "meme_messi",
+  "in": 0,
+  "dur": 2.0
+ },
+ "meme_cat": {
+  "src": "meme_cat",
+  "in": 0,
+  "dur": 3.4
+ },
+ "meme_penguin": {
+  "src": "meme_penguin",
+  "in": 0,
+  "dur": 2.6
  }
 }

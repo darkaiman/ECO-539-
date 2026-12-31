@@ -74,6 +74,8 @@ for n, m in enumerate(json.load(open('edit/memes.json'))['memes']):
         if not f: print(f'meme {n} skipped: no footage yet'); continue
         os.makedirs('assets/img/stills', exist_ok=True); still = f'assets/img/stills/meme{n}.jpg'; q = g[-1]
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(q['in'] + (s.start + m['at'] - q['start']) * q['rate']), '-i', f, '-frames:v', '1', '-q:v', '2', still], check=True)
+    if m['type'] == 'klip':   # short meme clip in a small taped photo, never in Part D
+        assert s.id[0] != 'D'; s.z = max(s.z, 590); frame(s, m['klip'], m['at'], *m['rect'], dur=m['hold'], audio=bool(m.get('bunyi'))); m['type'] = 'caption'
     s.meme(m, still)
 
 if A.part:  # keep one part, re-based to zero

@@ -1,5 +1,5 @@
 {
- "_cara": "clip = klip dari edit/cut.json, src = saat dalam rakaman asal. type: freeze (beku + zoom), question, sweat, circle, caption. x,y = kedudukan muka.",
+ "_cara": "clip = klip dari edit/cut.json, src = saat dalam rakaman asal. type: freeze (beku + zoom), question, sweat, circle, caption. x,y = kedudukan muka. klip = klip meme pendek (edit/shots.json) dalam bingkai kecil: rect = x,y,w,h, bunyi = guna bunyi klip. Tiada meme di bahagian graf.",
  "memes": [
   {
    "scene": "A1",
@@ -23,10 +23,12 @@
   {
    "scene": "C1",
    "clip": "C1f",
-   "src": 278.0,
-   "type": "caption",
+   "src": 277.0,
+   "type": "klip",
+   "klip": "meme_messi",
+   "rect": [150, 190, 560, 381],
    "text": "Loading taste buds... 12%",
-   "hold": 2.8,
+   "hold": 2.0,
    "text_y": 820
   },
   {
@@ -74,6 +76,32 @@
    "text": "Loyal. For now.",
    "hold": 1.5,
    "text_y": 850
+  },
+  {
+   "scene": "C3",
+   "clip": "C3",
+   "src": 354.3,
+   "type": "klip",
+   "klip": "meme_penguin",
+   "rect": [1400, 350, 440, 238],
+   "text": "Leaving for RM5",
+   "hold": 2.4,
+   "text_y": 850
+  },
+  {
+   "scene": "C4",
+   "clip": "C4",
+   "src": 377.8,
+   "type": "klip",
+   "klip": "meme_cat",
+   "rect": [
+    100,
+    170,
+    400,
+    453
+   ],
+   "hold": 2.7,
+   "bunyi": true
   },
   {
    "scene": "C4",

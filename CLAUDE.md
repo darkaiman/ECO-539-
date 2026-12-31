@@ -11,7 +11,7 @@ Cabin Sketch titles, Caveat handwriting, Special Elite typewriter, Bebas Neue st
 - Never redraw, restyle, cover or crop the drawings. Never put them in an AI model.
 - Part C is real footage only. No brand logos or brand colours, no stock people, no emojis. Clips from clips.json: max 4 s, credited (except the comedy clip before the end card: full length, Aiman's choice).
 - AI (Krea) is for touch-ups: sharpening or upscaling, background b-roll without people, sound, music. Never generated reactions, results or faces. Say the cost before spending. Ask before uploading clips with faces.
-- Memes are kind: a freeze on a real moment, doodles, one line. About one per round, never over a graph or theory.
+- Memes are kind: a freeze on a real moment, doodles, one line. About one per round, never over a graph or theory. Three short clips from Aiman's meme compilation (Messi, penguin, cat; type `klip` in edit/memes.json) sit in a small taped photo that never hides a face.
 - Speech first, music soft but audible under it (Aiman: about 11 dB below the voice). Preview with timestamps before the full render.
 
 ## Build

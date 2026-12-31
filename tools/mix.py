@@ -18,7 +18,7 @@ db = lambda v: 10 ** (v / 20); V, M, F = (np.zeros((N, 2), 'f4') for _ in range(
 st.pop('root', None)
 for sc, t in st.items():
     for tag in re.findall(r'<video[^>]*data-has-audio="true"[^>]*>', open(f'compositions/{sc}.html').read()):
-        x = load(at(tag, 'src'), float(at(tag, 'data-media-start')), float(at(tag, 'data-duration'))); g = np.clip(-19 - level(x), -12, 14); add(V, x * db(g), t + float(at(tag, 'data-start'))); print(f'{sc:4} {at(tag, "src")[15:]:16} {g:+.1f} dB')
+        x = load(at(tag, 'src'), float(at(tag, 'data-media-start')), float(at(tag, 'data-duration'))); fun = 'meme_' in tag; g = -25 - level(x) if fun else np.clip(-19 - level(x), -12, 14); add(F if fun else V, fade(x, .1, .4) * db(g) if fun else x * db(g), t + float(at(tag, 'data-start'))); print(f'{sc:4} {at(tag, "src")[15:]:16} {g:+.1f} dB')
 for tag in re.findall(r'<audio id="sfx[^>]*>', ix): add(F, load(at(tag, 'src'), 0, float(at(tag, 'data-duration'))) * float(at(tag, 'data-volume')) * db(-7), float(at(tag, 'data-start')))
 n = SR // 50; e = np.sqrt((V[:N // n * n].mean(1) ** 2).reshape(-1, n).mean(1)); on = (e > db(-38)).astype('f4'); on = np.convolve(np.pad(on, (20, 20)), np.ones(41), 'valid') > 0   # 0.4 s before and after speech
 g = np.repeat(np.convolve(np.pad(on.astype('f4'), (12, 12), 'edge'), np.ones(25) / 25, 'valid'), n); duck = np.pad(g, (0, N - len(g)), 'edge')[:, None].astype('f4')
