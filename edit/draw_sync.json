@@ -213,104 +213,198 @@
  },
  "D3b": {
   "crop": [
-   480,
-   108,
-   1100,
-   728
+   339,
+   167,
+   1726,
+   1142
   ],
   "still": {
-   "at": 631.85,
+   "at": 159.3,
    "crop": [
-    448,
-    106,
-    966,
-    960
+    339,
+    167,
+    1726,
+    1142
    ],
-   "name": "G4_pcc_demand"
+   "name": "G4_pcc_demand",
+   "src": "assets/footage/_pcc.mp4"
   },
   "steps": [
    {
-    "from": 561.6,
-    "to": 570.3,
-    "say": 862.0,
-    "line": "two sets of axes"
-   },
-   {
-    "from": 571.0,
-    "to": 577.8,
-    "say": 868.5,
-    "line": "KM, KM'', KN'"
-   },
-   {
-    "from": 583.2,
-    "to": 590.3,
-    "say": 879.0,
-    "line": "A, B, C",
+    "from": 0.5,
+    "to": 22.6,
+    "say": 864,
+    "line": "budget lines",
     "crop": [
-     360,
-     108,
-     1200,
-     794
-    ]
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
    },
    {
-    "from": 594.6,
-    "to": 607.2,
-    "say": 885.5,
+    "from": 25.6,
+    "to": 36.6,
+    "say": 869.5,
+    "line": "indifference curves",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 40.3,
+    "to": 46.9,
+    "say": 871.5,
+    "line": "A",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 47,
+    "to": 48.8,
+    "say": 875.5,
+    "line": "B",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 48.8,
+    "to": 50.6,
+    "say": 877.7,
+    "line": "C",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 51,
+    "to": 61.8,
+    "say": 879.6,
+    "line": "dashes",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 92,
+    "to": 97,
+    "say": 880.9,
+    "line": "M, M''",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 147.2,
+    "to": 154.8,
+    "say": 883.6,
+    "line": "PCC",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 156.4,
+    "to": 159.4,
+    "say": 885.3,
+    "line": "whole PCC graph",
+    "crop": [
+     339,
+     167,
+     1726,
+     1142
+    ],
+    "src": "assets/footage/_pcc.mp4"
+   },
+   {
+    "from": 601.9,
+    "to": 606.7,
+    "say": 887,
     "line": "bring them down",
     "crop": [
-     460,
-     120,
-     1180,
-     781
+     575,
+     522,
+     735,
+     395
     ]
    },
    {
-    "from": 608.2,
-    "to": 616.9,
-    "say": 890.5,
+    "from": 610,
+    "to": 617.6,
+    "say": 891,
     "line": "cups",
     "crop": [
-     480,
-     108,
-     1060,
-     701
+     575,
+     372,
+     735,
+     420
     ]
    },
    {
-    "from": 618.0,
+    "from": 618,
     "to": 619.1,
-    "say": 893.0,
-    "line": "points"
+    "say": 893,
+    "line": "points",
+    "crop": [
+     575,
+     372,
+     735,
+     420
+    ]
    },
    {
     "from": 621.3,
     "to": 622.4,
     "say": 896.5,
-    "line": "demand"
-   },
-   {
-    "from": 627.0,
-    "to": 628.3,
-    "say": 901.0,
-    "line": "RM10, RM8, RM5, D",
+    "line": "demand",
     "crop": [
-     440,
-     108,
-     1110,
-     735
+     575,
+     372,
+     735,
+     420
     ]
    },
    {
-    "from": 631.85,
-    "to": 631.88,
-    "say": 904.5,
-    "line": "both graphs",
+    "from": 627,
+    "to": 628.3,
+    "say": 901,
+    "line": "RM10, RM8, RM5, D",
     "crop": [
-     448,
-     106,
-     966,
-     960
+     490,
+     333,
+     835,
+     480
     ]
    }
   ]
