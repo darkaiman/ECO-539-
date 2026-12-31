@@ -1,0 +1,8 @@
+{"_cara": "Potongan lagu tema, maksimum 4 saat, hanya bila tiada orang bercakap. scene + clip = mula di situ, plus = tambah saat. from = saat dalam lagu.",
+ "file": "assets/music/tema.wav",
+ "stings": [
+  {"scene":"A1","plus":0,"from":3.35,"dur":3.1,"gain":-3},
+  {"scene":"A1","after":["cups","teaser"],"plus":0,"from":11.8,"dur":3.4,"gain":-3},
+  {"scene":"C1","after":["C1a"],"plus":0.1,"from":3.35,"dur":4.0,"gain":-3},
+  {"scene":"C1","after":["C1a","C1b","C1c"],"plus":0,"from":7.4,"dur":3.0,"gain":-3},
+  {"scene":"E4","after":["E3","bye"],"plus":0,"from":11.8,"dur":3.4,"gain":-3}]}
