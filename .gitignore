@@ -1,0 +1,13 @@
+assets/footage/*
+assets/drawings/*
+assets/clips/*
+assets/music/*
+assets/krea/*
+assets/transcripts/*
+assets/img/stills/
+assets/img/suspect_*.jpg
+!**/.gitkeep
+renders/
+.hyperframes/
+node_modules/
+__pycache__/

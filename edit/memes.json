@@ -1,0 +1,4 @@
+{
+  "_cara": "Isi lepas tengok footage. type: freeze (beku + zoom), question (tanda soal), sweat (peluh), circle (bulatan bukti), caption (teks sahaja). x,y = kedudukan muka/benda. Contoh: {\"scene\":\"C1\",\"at\":27,\"type\":\"freeze\",\"x\":800,\"y\":400,\"text\":\"One sip, he said\"}",
+  "memes": []
+}

@@ -1,0 +1,8 @@
+{
+  "_cara": "say = saat dalam scene bila garisan mesti SIAP (ikut ayat). draw = saat dalam rakaman lukisan bila garisan tu siap. Isi 'draw' lepas tengok rakaman. Kalau semua graf dalam satu rakaman, guna file sama dan ubah 'from'.",
+  "D1": {"file": "G1_ic", "from": 0, "steps": [{"say": 12, "draw": 12, "line": "axes, A-E, U1"}, {"say": 26, "draw": 26, "line": "U1 U2 U3"}]},
+  "D2": {"file": "G2_budget", "from": 0, "steps": [{"say": 5, "draw": 5, "line": "J, K, JK"}, {"say": 10, "draw": 10, "line": "K'', pivot arrow"}]},
+  "D3a": {"file": "G3_hicks", "from": 0, "steps": [{"say": 8, "draw": 8, "line": "JK, U1, B, XB"}, {"say": 18, "draw": 18, "line": "JK'', E, U2"}, {"say": 28, "draw": 28, "line": "J*K*, T"}, {"say": 50, "draw": 50, "line": "Subs., Income, Total Effect"}]},
+  "D3b": {"file": "G4_pcc_demand", "from": 0, "steps": [{"say": 18, "draw": 18, "line": "KM, KM'', KN', A, B, C"}, {"say": 24, "draw": 24, "line": "PCC"}, {"say": 32, "draw": 32, "line": "demand curve"}]},
+  "D3c": {"file": "G5_tu_mu", "from": 0, "steps": [{"say": 12, "draw": 12, "line": "TU"}, {"say": 24, "draw": 24, "line": "MU"}, {"say": 36, "draw": 36, "line": "table"}]}
+}

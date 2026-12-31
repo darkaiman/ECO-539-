@@ -1,0 +1,13 @@
+{
+  "date": null, "n_people": 4,
+  "members": ["Aiman", "Ainin", "Neesa", "Iskandar"], "game_master": null,
+  "claims": {"Aiman": "usual brand", "Ainin": "no brand, best promo", "Neesa": "usual brand", "Iskandar": "usual brand"},
+  "blind_test": {"guessed_right": 0, "of": 4, "random_chance": "1 in 6"},
+  "switched_text": "Some of us switched to Luckin. Not all of us.",
+  "yes_rm2": 2, "no_rm2": 2,
+  "ainin_scores": {"cup1": 12, "cup2": 6, "cup3": 2},
+  "went_back_card3": null,
+  "prices_latte": {"ZUS": 10.20, "Kenangan": 11.90, "Luckin": 13.00},
+  "example_g4": {"RM10": 1, "RM8": 1.2, "RM5": 1.6},
+  "verdict": "Turns out, we do jump when the price drops. Not all of us, but the promo was strong enough to move some of us."
+}
