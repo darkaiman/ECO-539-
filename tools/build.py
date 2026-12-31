@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from kit import *
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 ap = argparse.ArgumentParser(); ap.add_argument('--part'); A = ap.parse_args()
-D = json.load(open('data.json')); CM = json.load(open('edit/cutmap.json')); SH = {n: {'src': n, 'in': 0, 'dur': m['dur'], **json.load(open('edit/shots.json')).get(n, {})} for n, m in CM.items()}; CLIPS = json.load(open('clips.json'))
+D = json.load(open('data.json')); CM = json.load(open('edit/cutmap.json')); SH = {n: {'src': n, 'in': 0, 'dur': m['dur'], **json.load(open('edit/shots.json')).get(n, {})} for n, m in CM.items()}; SH.update({n: s for n, s in json.load(open('edit/shots.json')).items() if n not in CM and isinstance(s, dict)}); CLIPS = json.load(open('clips.json'))
 MEM = D['members']; rm = lambda v: f'RM{v:.2f}'
 
 def find(name, folder='assets/footage'):
@@ -30,13 +30,18 @@ def T(clip, src):
         if src <= b: return round(t + (src - a) / r, 3)
     return CM[clip]['dur']
 def dur(*keys): return round(sum(SH[k]['dur'] for k in keys), 3)
-def partcard(s, no, title):
+def partcard(s, no, title, vid=None):
     """Case-file sheet covers the frame, then is pulled away. Adds no time; speech keeps playing."""
     inner = (f'<div class="sheet" style="position:relative;width:1920px;height:1080px"><img alt="" src="assets/img/paper.jpg" style="position:absolute;inset:0;width:1920px;height:1080px">'
              f'<svg class="rough" width="1920" height="1080"><path d="{rough_poly(s.rnd, [(60,60),(1860,60),(1860,1020),(60,1020)], 5)}" stroke="{INK}" stroke-width="4" fill="none"/><path class="ln" pathLength="100" d="{wob(s.rnd,(420,690),(1500,682),4)}{wob(s.rnd,(1490,706),(440,712),4)}" stroke="{AMBER}" stroke-width="12" fill="none"/></svg>'
              f'<div class="type" style="position:absolute;left:0;width:1920px;top:350px;text-align:center;font-size:44px">CASE FILE 06 / SECTION {no}</div>'
              f'<div class="sk" style="position:absolute;left:0;width:1920px;top:455px;text-align:center;font-size:172px">{title}</div></div>')
     s.z = max(s.z, 900); i, e = s.clip(0, 1.5, inner, 'left:0;top:0;width:1920px;height:1080px', 'pc', attrs='data-layout-allow-occlusion data-layout-allow-overflow')
+    if vid:   # the same sheet, but on moving coffee with a paper strip for the title
+        s.html[-1] = s.html[-1].replace('<img alt="" src="assets/img/paper.jpg" style="position:absolute;inset:0;width:1920px;height:1080px">', '<img alt="" src="assets/img/paper.jpg" style="position:absolute;left:290px;top:300px;width:1340px;height:470px">').replace('<path d="', '<path style="display:none" d="', 1)
+        z = s.z; s.z = z - 3; s.footage(SH[vid], 0, 1.5, find, audio=False, push=False); v = re.search(r'id="([-\w]+p)"', s.html[-1])[1]; s.z = z
+        s.tw(f'#{v}', '{x:0}', '{x:-2150,duration:.42,ease:"power3.in",immediateRender:false}', 1.05)
+        s.clip(0, 1.05, f'<div class="type" style="font-size:28px;color:{PAPER};text-shadow:0 1px 6px #000">AI-generated visual</div>', 'right:44px;top:36px', 'ai')
     s.js.append(f'tl.to("#{i} .ln",{{strokeDashoffset:0,autoRound:false,duration:.5,ease:"power2.out"}},.1);')
     s.tw(f'#{i} .sheet', '{x:0,rotation:0}', '{x:-2150,rotation:-4,duration:.42,ease:"power3.in",immediateRender:false}', 1.05); s.fx('whoosh', 1.1, .7)
 def roundtag(s, text, hold=None): s.typed(text, .5, 70, 58, 38, hold, cps=.05, plate=True, sound=False)

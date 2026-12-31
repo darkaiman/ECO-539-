@@ -3,12 +3,12 @@
  "memes": [
   {
    "scene": "A1",
-   "clip": "teaser",
-   "src": 297.75,
+   "clip": "t_bet",
+   "src": 298.2,
    "type": "caption",
    "text": "Famous last words",
    "text_y": 150,
-   "hold": 0.95,
+   "hold": 0.9,
    "sfx": "dun"
   },
   {

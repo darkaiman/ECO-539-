@@ -1,1 +1,43 @@
-{"_cara": "Pilihan sahaja: pos, zoom untuk satu klip. Potongan ada dalam edit/cut.json."}
+{
+ "_cara": "Pilihan sahaja: pos, zoom untuk satu klip. Potongan ada dalam edit/cut.json.",
+ "klip_susu": {
+  "src": "klip_susu",
+  "in": 0,
+  "dur": 4.0
+ },
+ "ai_beans": {
+  "src": "ai_beans",
+  "in": 0.6,
+  "dur": 4.2
+ },
+ "ai_pour": {
+  "src": "ai_pour",
+  "in": 0.6,
+  "dur": 4.2
+ },
+ "ai_splash": {
+  "src": "ai_splash",
+  "in": 0.9,
+  "dur": 4
+ },
+ "ai_three": {
+  "src": "ai_three",
+  "in": 0.6,
+  "dur": 4.2
+ },
+ "ai_swirl": {
+  "src": "ai_swirl",
+  "in": 2.0,
+  "dur": 3
+ },
+ "ai_desk": {
+  "src": "ai_desk",
+  "in": 0.6,
+  "dur": 4.2
+ },
+ "ai_end": {
+  "src": "ai_end",
+  "in": 0,
+  "dur": 9
+ }
+}

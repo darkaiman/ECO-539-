@@ -9,20 +9,24 @@ def note(s, at, x, y, w, h, small, big, hand, hold=None, rot=-1.5, size=78, hs=5
     s.card(at, x, y, w, h, f'<div class="type" style="padding:30px 38px 0;font-size:31px">{small}</div><div class="sk" style="padding:4px 38px 0;font-size:{size}px;white-space:nowrap">{big}</div><div class="hand" style="padding:0 38px;font-size:{hs}px">{hand}</div>', hold, rot, True, frm)
 def flash(s, at): s.fx('whoosh', at - .1, .6)
 
-# ================= A: HOOK =================
-q = SH['cups']['dur']; te = SH['teaser']['dur']
-s = scene('A1', q + te + 2.7); s.bg(True)
-put(s, 'cups', 0, rect=(1130, 90, 673, 900), audio=False, push=False)
-s.draw(.05, 1130, 90, 673, 900, [(rough_poly(s.rnd, [(0, 0), (673, 0), (673, 900), (0, 900)], 4), PAPER, 6)], q - .1, sound=False)
-k_ = 673 / 808   # the three logos, inked over like a classified file
-for n, (x, y, w, h) in enumerate(((52, 622, 212, 200), (322, 640, 178, 186), (566, 706, 210, 156))):
-    x, y, w, h = 1130 + x * k_, 90 + y * k_, w * k_, h * k_
-    s.draw(.5 + n * .28, int(x), int(y), int(w), int(h), [(wob(s.rnd, (8, h * f), (w - 8, h * f - 6), 4), '#120B08', int(h * .3)) for f in (.18, .45, .72, .92)], q - .55 - n * .28, .05, .16, sound=False)
-s.typed('CASE FILE 06', .2, 130, 330, 118, q - .25, PAPER, .06); s.stamp('CLASSIFIED', 1.35, 560, 640, 190, q - 1.4)
-put(s, 'teaser', q); flash(s, q)
-s.z = 400; e = q + te; s.html.append(f'<img id="A1-end" class="clip full" alt="" src="assets/img/dark.jpg" data-start="{e:g}" data-duration="2.7" data-track-index="95" style="z-index:399">')
-s.write("What if you couldn't see the logo?", e + .1, 0, 440, 128, None, PAPER, dur=1.1, **mid)
-s.draw(e + 1.2, 560, 610, 800, 40, [(wob(s.rnd, (10, 14), (790, 8), 4), AMBER, 9), (wob(s.rnd, (770, 26), (60, 30), 4), AMBER, 6)])
+def ai(s, key, at, d, z=None, dim=0, **k):
+    """Krea b-roll: objects only, always labelled, never in Part C or over a graph."""
+    if z: s.z = z
+    put(s, key, at, d, audio=False, **k); s.z += 1
+    s.clip(at, d, f'<div style="width:1920px;height:1080px;background:rgba(20,11,7,{dim})"></div><div class="type" style="position:absolute;right:44px;top:36px;font-size:28px;color:{PAPER};text-shadow:0 1px 6px #000">AI-generated visual</div>', 'left:0;top:0;width:1920px;height:1080px', 'ai')
+
+# ================= A: TEASER (hook, under 20 s; never gives the result away) =================
+TZ = (('ai_beans', 1.8), ('t_wrong', 0), ('ai_pour', 1.2), ('t_zus', 0), ('t_bet', 0), ('ai_splash', 1.2), ('t_rm5', 0), ('t_colour', 0), ('t_no', 0), ('ai_three', 3.6))
+s = scene('A1', round(sum(d or SH[k]['dur'] for k, d in TZ), 3)); s.bg(True); x_ = 0
+for k, d in TZ:
+    if d: ai(s, k, x_, d, dim=.28 if k in ('ai_beans', 'ai_three') else 0)
+    else: put(s, k, x_)
+    if k == 'ai_beans': s.typed('CASE FILE 06', .15, 0, 380, 130, d - .2, PAPER, .05, w=1920, align='center'); s.stamp('CLASSIFIED', 1.0, 960, 700, 170, d - 1.05, bg='#F3E9DC')
+    if k == 'ai_three':
+        s.write("What if you couldn't see the logo?", x_ + .2, 0, 200, 128, None, PAPER, dur=1.1, **mid)
+        s.draw(x_ + 1.3, 560, 365, 800, 40, [(wob(s.rnd, (10, 14), (790, 8), 4), AMBER, 9), (wob(s.rnd, (770, 26), (60, 30), 4), AMBER, 6)])
+    x_ = round(x_ + (d or SH[k]['dur']), 3)
+    if k in ('ai_beans', 't_wrong', 't_bet', 't_no'): flash(s, x_)
 
 t = lambda x: T('A2', x)
 s = scene('A2', dur('A2')); put(s, 'A2')
@@ -36,9 +40,8 @@ a = t(81.0); s.card(a, 80, 130, 640, 250, '<div class="type" style="padding:34px
 s.write('1 message. 3 phones.', t(86.2), 100, 420, 76, t(95) - t(86.2), PAPER)
 a = t(103.7); s.card(a, 70, 110, 700, 440, '<div class="sk" style="padding:60px 40px 0;font-size:60px;white-space:nowrap">Price is what you pay.</div><div class="sk" style="padding:24px 40px 0;font-size:60px;white-space:nowrap">Value is what you get.</div><div class="type" style="position:absolute;left:44px;bottom:30px;font-size:29px">Warren Buffett, quoting Ben Graham</div>', t(111.3) - a, -1, True, 'left')
 a = t(112.75); s.z = 700; hold = t(115.4) - a
-s.clip(a, hold, '<img alt="" src="assets/img/paper.jpg" style="width:1920px;height:1080px">', 'left:0;top:0;width:1920px;height:1080px', 'ti')
-s.draw(a, 0, 0, 1920, 1080, s.cup(330, 930, 1.5) + s.cup(1590, 930, 1.5) + [(wob(s.rnd, (500, 900), (1420, 895), 6), INK, 4), (rough_poly(s.rnd, [(1380, 868), (1424, 895), (1384, 926)], 2, False), INK, 4)], hold, .04, .25)
-s.stamp(['KOPI BUTA:', 'SETIA ATAU LOMPAT?'], a + .15, 960, 430, 176, hold - .15, -4)
+ai(s, 'ai_swirl', a, hold, dim=.15)
+s.stamp(['KOPI BUTA:', 'SETIA ATAU LOMPAT?'], a + .15, 960, 500, 176, hold - .15, -4, bg='#F3E9DC')
 s.lower('Aiman', 'GROUP LEADER', t(115.9), 3.6, 96, 770)
 
 s = scene('A3', dur('suspects')); s.bg(); t = lambda x: T('suspects', x); frame(s, 'suspects', 0, 270, 70, 460, 823)
@@ -52,7 +55,7 @@ for n, (nm, a, b, l1, l2, ql) in enumerate((('Neesa', 121.33, 125.7, 'claims: on
 # ================= B: BACKGROUND, as four exhibits =================
 t = lambda x: T('B1', x)
 s = scene('B1', dur('B1')); s.bg(); s.card(0, 42, 62, 1136, 854, '', None, 0, True, 'up', '#FFFFFF', sound=False); s.z += 1
-put(s, 'B1', rect=(60, 80, 1100, 818), push=False); partcard(s, 'B', 'The Background')
+put(s, 'B1', rect=(60, 80, 1100, 818), push=False); partcard(s, 'B', 'The Background', 'ai_desk')
 def exhibit(L, a, b, title):
     s.typed(f'EXHIBIT {L}', a, 1270, 96, 44, b - a if b else None, cps=.04, sound=False); s.write(title, a + .3, 1262, 146, 74 if len(title) < 18 else 58, b - a - .3 if b else None, cls='sk')
     s.draw(a + .6, 1270, 232, 560, 20, [(wob(s.rnd, (0, 8), (550, 6), 4), AMBER, 9)], b - a - .6 if b else None, sound=False)
@@ -132,7 +135,7 @@ graph('D3c', 5, 'Marginal utility', (('hand', 'total utility:\n12, 18, 20', 910.
 
 # ================= E: VERDICT =================
 t = lambda x: T('E1', x)
-s = scene('E1', dur('E1')); put(s, 'E1', push=False); partcard(s, 'E', 'The Verdict')
+s = scene('E1', dur('E1')); put(s, 'E1', push=False); partcard(s, 'E', 'The Verdict', 'ai_splash')
 pts = (('SHORT RUN', 'consumers win', 974.9), ('BRANDS', 'new customers, but they can leave', 980.2), ('SMALL CAFES', 'compete on space + service', 988.0), ('LONG RUN', 'promos shrink or prices rise', 995.0))
 for k, (a, b, x) in enumerate(pts):
     at = t(x); nx = t(pts[k + 1][2]) if k < 3 else None; w = max(560, len(b) * 23 + 90)
@@ -158,15 +161,22 @@ for n, (nm, a, b, l) in enumerate((('Neesa', 1027.4, 1030.1, 'You may be\npaying
     s.typed(f'TIP {n+1}: {nm.upper()}', a, 866, 230, 44, h, cps=.01, sound=False); s.write(l, a + .1, 850, 310, 150, h and h - .1, cls='sk', dur=.45)
 
 t = lambda x: T('E3', x); v = dur('E3'); by = dur('bye')
-s = scene('E4', v + by + 3.4); put(s, 'E3', 0, push=False)
+s = scene('E4', v); put(s, 'E3', 0, push=False)
 a = t(1039.2); s.card(a, 60, 90, 760, 400, '<div class="hand" style="padding:44px 46px 0;font-size:82px;line-height:1">Consumption is the sole end and purpose of all production.</div><div class="type" style="position:absolute;left:48px;bottom:30px;font-size:30px">Adam Smith</div>', t(1043.6) - a, -1.2, True, 'left')
 a = t(1044.1); s.write('Brands can fight.', a, 90, 160, 112, t(1047.4) - a, PAPER); a = t(1045.8); s.write('We decide.', a, 90, 300, 150, t(1047.4) - a, AMBER, 'sk')
-a = t(1047.9); s.write('Setia... atau lompat?', a, 90, 200, 120, t(1051.8) - a, PAPER); a = t(1053.4); s.stamp('LOMPAT!', a, 480, 330, 250, v - a, -8, bg='#F3E9DC'); s.fx('dun', a, .5)
-s.z = 700; c = v; put(s, 'bye', c, push=False); s.z = 710
-s.clip(c, None, '<img alt="" src="assets/img/paper.jpg" style="width:1920px;height:1080px">', 'left:0;top:0;width:1920px;height:1080px', 'ec'); s.card(c, 260, 90, 1400, 800, '', None, -.6, True, 'drop')
+a = t(1047.9); s.write('Setia... atau lompat?', a, 90, 200, 120, t(1051.8) - a, PAPER); a = t(1053.4); s.stamp('LOMPAT!', a, 400, 290, 205, v - a, -8, bg='#F3E9DC'); s.fx('dun', a, .5)
+
+# the group's own pick: 4 s of a coffee-counter ad, credited on screen (clips.json)
+s = scene('E5', 4.0); s.bg(); frame(s, 'klip_susu', 0, 270, 70, 460, 823); s.typed('MEANWHILE, AT THE COUNTER', .1, 860, 90, 46, None, cps=.03)
+s.write('So many choices...', .4, 850, 260, 112, None, cls='sk', dur=.6, sound=False); s.write('"Any milk."', 3.0, 856, 480, 150, None, ORANGE, dur=.35)
+s.typed('Clip: ADNOC Oasis, social media video', .3, 866, 820, 30, None, cps=.005, sound=False)
+
+s = scene('E6', by + 4.6); c = 0; s.bg(True); put(s, 'bye', 0, push=False); s.z = 700; k_ = min(SH['ai_end']['dur'], s.dur)
+ai(s, 'ai_end', 0, k_); s.z = 710
+s.card(c, 260, 90, 1400, 800, '', None, -.6, True, 'drop')
 m_ = dict(mid, sound=False)
 s.write('ECO539 Group 6', c + .1, 0, 160, 170, cls='sk', dur=.4, **m_); s.write(' · '.join(MEM), c + .5, 0, 350, 92, dur=.5, **m_); s.write('Thank you, Madam', c + .9, 0, 465, 72, dur=.4, **m_)
 s.typed('Activity with our 4 members. Informal, not a survey.', c + 1.1, 0, 585, 34, cps=.008, w=1920, align='center', sound=False)
 s.typed('Sources: see written report', c + 1.4, 0, 640, 34, cps=.01, w=1920, align='center', sound=False)
-s.typed('Theme stings: The Pink Panther Theme, Henry Mancini', c + 1.7, 0, 695, 30, cps=.01, w=1920, align='center', sound=False)
+s.typed('Theme: The Pink Panther Theme, Henry Mancini.  AI visuals: Krea', c + 1.7, 0, 695, 30, cps=.01, w=1920, align='center', sound=False)
 s.draw(c + .8, 730, 750, 460, 125, s.cup(80, 118, .7) + s.cup(180, 118, .7) + s.cup(280, 118, .7) + s.cup(380, 118, .7), None, .06, .3, sound=False)
