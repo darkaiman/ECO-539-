@@ -33,26 +33,32 @@
    },
    {
     "from": 459.2,
-    "to": 468.4,
+    "to": 468.2,
     "say": 711.9,
     "line": "cups on the Y axis"
    },
    {
-    "from": 471.2,
+    "from": 468.05,
+    "to": 468.2,
+    "say": 715.8,
+    "line": "hold U1 while the slope is explained"
+   },
+   {
+    "from": 471.55,
     "to": 474.8,
-    "say": 715.2,
-    "line": "second axes"
+    "say": 719.0,
+    "line": "second axes, empty"
    },
    {
     "from": 476.6,
     "to": 480.95,
-    "say": 719.2,
-    "line": "U1 U2 U3"
+    "say": 721.2,
+    "line": "higher curves: U1 U2 U3"
    },
    {
     "from": 482.8,
     "to": 487.1,
-    "say": 719.9,
+    "say": 721.95,
     "line": "captions"
    }
   ]
